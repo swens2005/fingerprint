@@ -81,13 +81,11 @@ class Importer
             'duplicate_count' => 0,
         ]);
 
+        $existing = Transaction::query()->where('account_id', $account->id);
+        Transaction::bookedBetween($existing, $firstDate, $lastDate);
+
         /** @var array<string, int> $known */
-        $known = Transaction::query()
-            ->where('account_id', $account->id)
-            ->whereBetween('booked_on', [$firstDate, $lastDate])
-            ->pluck('fingerprint')
-            ->flip()
-            ->all();
+        $known = $existing->pluck('fingerprint')->flip()->all();
 
         $now = now();
         $seen = [];

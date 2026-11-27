@@ -6,9 +6,11 @@ use App\Categorize\Categorizer;
 use Carbon\CarbonImmutable;
 use Database\Factories\TransactionFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Query\Builder as QueryBuilder;
 
 /**
  * One booked line. Money out is negative.
@@ -56,6 +58,22 @@ class Transaction extends Model
             'category_id' => 'integer',
             'rule_id' => 'integer',
         ];
+    }
+
+    /**
+     * Booked from $first up to and including $last ("2026-01-31").
+     *
+     * Written as "before the next day" on purpose: SQLite keeps a date as
+     * text, with or without a time, and "2026-01-31 00:00:00" sorts after
+     * "2026-01-31".
+     *
+     * @param  Builder<Transaction>|QueryBuilder  $query
+     */
+    public static function bookedBetween(Builder|QueryBuilder $query, string $first, string $last): void
+    {
+        $query
+            ->where('booked_on', '>=', $first)
+            ->where('booked_on', '<', CarbonImmutable::parse($last, 'UTC')->addDay()->toDateString());
     }
 
     public function sortedByHand(): bool

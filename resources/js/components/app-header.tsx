@@ -1,15 +1,19 @@
 import { Link, usePage } from '@inertiajs/react';
 import {
+    ChartColumn,
     LayoutGrid,
     List,
     ListChecks,
     Menu,
+    PiggyBank,
     Search,
     Tags,
     Upload,
 } from 'lucide-react';
+import BudgetController from '@/actions/App/Http/Controllers/BudgetController';
 import CategoryController from '@/actions/App/Http/Controllers/CategoryController';
 import ImportController from '@/actions/App/Http/Controllers/ImportController';
+import ReportController from '@/actions/App/Http/Controllers/ReportController';
 import RuleController from '@/actions/App/Http/Controllers/RuleController';
 import TransactionController from '@/actions/App/Http/Controllers/TransactionController';
 import AppLogo from '@/components/app-logo';
@@ -56,6 +60,16 @@ const mainNavItems: NavItem[] = [
         title: 'Overview',
         href: overview(),
         icon: LayoutGrid,
+    },
+    {
+        title: 'Report',
+        href: ReportController.index(),
+        icon: ChartColumn,
+    },
+    {
+        title: 'Budgets',
+        href: BudgetController.index(),
+        icon: PiggyBank,
     },
     {
         title: 'Transactions',
