@@ -5,12 +5,14 @@ import {
     PiggyBank,
     List,
     ListChecks,
+    Repeat,
     Tags,
     Upload,
 } from 'lucide-react';
 import BudgetController from '@/actions/App/Http/Controllers/BudgetController';
 import CategoryController from '@/actions/App/Http/Controllers/CategoryController';
 import ImportController from '@/actions/App/Http/Controllers/ImportController';
+import RecurringController from '@/actions/App/Http/Controllers/RecurringController';
 import ReportController from '@/actions/App/Http/Controllers/ReportController';
 import RuleController from '@/actions/App/Http/Controllers/RuleController';
 import TransactionController from '@/actions/App/Http/Controllers/TransactionController';
@@ -45,6 +47,11 @@ const mainNavItems: NavItem[] = [
         title: 'Budgets',
         href: BudgetController.index(),
         icon: PiggyBank,
+    },
+    {
+        title: 'Recurring',
+        href: RecurringController.index(),
+        icon: Repeat,
     },
     {
         title: 'Transactions',

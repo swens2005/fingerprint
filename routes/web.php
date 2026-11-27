@@ -4,6 +4,7 @@ use App\Http\Controllers\BudgetController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ImportController;
 use App\Http\Controllers\OverviewController;
+use App\Http\Controllers\RecurringController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\RuleController;
 use App\Http\Controllers\TransactionController;
@@ -21,6 +22,9 @@ Route::middleware('auth')->group(function () {
 
     Route::get('budgets', [BudgetController::class, 'index'])->name('budgets.index');
     Route::put('budgets', [BudgetController::class, 'update'])->name('budgets.update');
+
+    Route::get('recurring', [RecurringController::class, 'index'])->name('recurring.index');
+    Route::patch('recurring/{recurring}', [RecurringController::class, 'update'])->name('recurring.update');
 
     Route::get('transactions', [TransactionController::class, 'index'])->name('transactions.index');
     Route::patch('transactions/{transaction}/category', [TransactionController::class, 'categorize'])->name('transactions.categorize');

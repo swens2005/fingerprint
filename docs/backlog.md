@@ -16,5 +16,8 @@ lands here instead of in the build.
 - Starter-kit two-factor setup dialog: the code input has no name or id
   (browser warning), and the confirm-password form has no username field
   (autofill note). Fix in the accessibility pass.
+- Recurring payments: weekly and quarterly intervals; two payments of the
+  same amount to one name on the same day (now not found); a run with one
+  skipped payment; an "expected in the next 30 days" list on the overview.
 - A backup button that writes a dated copy of the database to a folder the
   owner picks.

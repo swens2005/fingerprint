@@ -8,6 +8,7 @@ use App\Import\AbnAmro\XlsReader;
 use App\Models\Account;
 use App\Models\Import;
 use App\Models\Transaction;
+use App\Recurring\RecurringFinder;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -20,6 +21,7 @@ class Importer
         private readonly XlsReader $reader,
         private readonly DescriptionParser $parser,
         private readonly Categorizer $categorizer,
+        private readonly RecurringFinder $recurring,
     ) {}
 
     /**
@@ -45,6 +47,9 @@ class Importer
 
         // New transactions are sorted by the rules straight away.
         $this->categorizer->apply(Transaction::query()->where('import_id', $import->id));
+
+        // New transactions can start, continue or end a recurring payment.
+        $this->recurring->refresh();
 
         return new ImportResult($import, alreadyImported: false);
     }
