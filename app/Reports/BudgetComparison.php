@@ -16,7 +16,7 @@ use App\Models\Category;
  * nothing.
  *
  * @phpstan-type Level array{budgetId: int, amount: int|null, difference: int|null}
- * @phpstan-type Line array{categoryId: int, name: string, group: string, oneOff: bool, spent: int, levels: list<Level>}
+ * @phpstan-type Line array{categoryId: int, name: string, group: string, groupKey: string, oneOff: bool, spent: int, levels: list<Level>}
  * @phpstan-type Comparison array{budgets: list<array{id: int, name: string, total: int, spentOnBudgeted: int, difference: int}>, lines: list<Line>, spent: int, income: int}
  */
 class BudgetComparison
@@ -79,6 +79,7 @@ class BudgetComparison
                 'categoryId' => $category->id,
                 'name' => $category->name,
                 'group' => $category->group->label(),
+                'groupKey' => $category->group->value,
                 'oneOff' => $category->is_one_off,
                 'spent' => $spent,
                 'levels' => $levels,

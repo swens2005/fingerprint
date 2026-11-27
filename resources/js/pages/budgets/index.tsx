@@ -1,8 +1,11 @@
 import { Form, Head } from '@inertiajs/react';
-import { PageHeader } from '@/components/page-header';
 import BudgetController from '@/actions/App/Http/Controllers/BudgetController';
 import { focusFirstError } from '@/components/form-field';
+import { GroupTag } from '@/components/group-tag';
+import { PageHeader } from '@/components/page-header';
 import { PeriodFields } from '@/components/period-fields';
+import { TubeMeter } from '@/components/tube-meter';
+import type { Tube } from '@/components/tube-meter';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 
@@ -17,9 +20,11 @@ type Line = {
     categoryId: number;
     name: string;
     group: string;
+    groupKey: string;
     oneOff: boolean;
     spent: string;
     levels: Level[];
+    tube: Tube | null;
 };
 
 type BudgetSummary = {
@@ -88,133 +93,66 @@ export default function Budgets({
                         {...BudgetController.update.form()}
                         options={{ preserveScroll: true }}
                         onError={focusFirstError}
-                        className="flex flex-col gap-4"
+                        className="flex flex-col gap-5"
                     >
                         {({ processing, errors }) => (
                             <>
-                                <div
-                                    role="region"
-                                    aria-label="Budgets, scrolls sideways"
-                                    tabIndex={0}
-                                    className="relative overflow-x-auto rounded-md border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                                <ul className="flex flex-col gap-3">
+                                    {lines.map((line) => (
+                                        <BudgetCard
+                                            key={line.categoryId}
+                                            line={line}
+                                            budgets={budgets}
+                                            errors={errors}
+                                        />
+                                    ))}
+                                </ul>
+
+                                <section
+                                    aria-labelledby="totals-title"
+                                    className="flex flex-col gap-3"
                                 >
-                                    <table className="w-full text-left text-sm">
-                                        <caption className="sr-only">
-                                            Budget a month per category, next to
-                                            what was spent
-                                        </caption>
-                                        <thead className="border-b bg-muted/50">
-                                            <tr>
-                                                <th
-                                                    scope="col"
-                                                    className="px-3 py-2"
-                                                >
-                                                    Category
-                                                </th>
-                                                <th
-                                                    scope="col"
-                                                    className="px-3 py-2 text-right"
-                                                >
-                                                    Spent
-                                                </th>
-                                                {budgets.map((budget) => (
-                                                    <th
-                                                        key={budget.id}
-                                                        scope="col"
-                                                        className="px-3 py-2"
+                                    <h2
+                                        id="totals-title"
+                                        className="font-display text-xl font-extrabold"
+                                    >
+                                        Total a month
+                                    </h2>
+                                    <ul className="grid gap-3 sm:grid-cols-3">
+                                        {budgets.map((budget) => (
+                                            <li
+                                                key={budget.id}
+                                                className="flex min-w-0 flex-col gap-1 rounded-2xl border bg-card p-4"
+                                            >
+                                                <h3 className="lab-label">
+                                                    {budget.name}
+                                                </h3>
+                                                <p className="font-display text-2xl font-extrabold tabular-nums">
+                                                    {budget.total}
+                                                </p>
+                                                {budget.verdict && (
+                                                    <p
+                                                        className={`text-sm tabular-nums ${budget.over ? 'font-semibold text-alarm' : 'text-lamp'}`}
                                                     >
-                                                        {budget.name}
-                                                    </th>
-                                                ))}
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            {lines.map((line) => (
-                                                <tr
-                                                    key={line.categoryId}
-                                                    className="border-b align-top"
-                                                >
-                                                    <th
-                                                        scope="row"
-                                                        className="px-3 py-2 font-medium"
-                                                    >
-                                                        {line.name}
-                                                        <span className="block font-normal text-muted-foreground">
-                                                            {line.group}
-                                                            {line.oneOff &&
-                                                                ', one-off'}
-                                                        </span>
-                                                    </th>
-                                                    <td className="px-3 py-2 text-right whitespace-nowrap tabular-nums">
-                                                        {line.spent}
-                                                    </td>
-                                                    {line.levels.map(
-                                                        (level, index) => (
-                                                            <AmountCell
-                                                                key={
-                                                                    level.budgetId
-                                                                }
-                                                                line={line}
-                                                                level={level}
-                                                                budget={
-                                                                    budgets[
-                                                                        index
-                                                                    ].name
-                                                                }
-                                                                error={
-                                                                    errors[
-                                                                        `amounts.${level.budgetId}.${line.categoryId}`
-                                                                    ]
-                                                                }
-                                                            />
-                                                        ),
-                                                    )}
-                                                </tr>
-                                            ))}
-                                        </tbody>
-                                        <tfoot className="bg-muted/30 font-semibold">
-                                            <tr className="align-top">
-                                                <th
-                                                    scope="row"
-                                                    className="px-3 py-2"
-                                                >
-                                                    Total a month
-                                                </th>
-                                                <td className="px-3 py-2 text-right whitespace-nowrap tabular-nums">
-                                                    {spent}
-                                                </td>
-                                                {budgets.map((budget) => (
-                                                    <td
-                                                        key={budget.id}
-                                                        className="px-3 py-2"
-                                                    >
-                                                        <span className="tabular-nums">
-                                                            {budget.total}
-                                                        </span>
-                                                        {budget.verdict && (
-                                                            <span
-                                                                className={`block text-xs font-normal ${budget.over ? 'font-semibold' : 'text-muted-foreground'}`}
-                                                            >
-                                                                {budget.over &&
-                                                                    'Warning: '}
-                                                                {budget.verdict}
-                                                            </span>
-                                                        )}
-                                                        {budget.leftOfIncome && (
-                                                            <span className="block text-xs font-normal text-muted-foreground">
-                                                                Income minus
-                                                                budget:{' '}
-                                                                {
-                                                                    budget.leftOfIncome
-                                                                }
-                                                            </span>
-                                                        )}
-                                                    </td>
-                                                ))}
-                                            </tr>
-                                        </tfoot>
-                                    </table>
-                                </div>
+                                                        {budget.over &&
+                                                            'Warning: '}
+                                                        {budget.verdict}
+                                                    </p>
+                                                )}
+                                                {budget.leftOfIncome && (
+                                                    <p className="text-sm text-muted-foreground tabular-nums">
+                                                        Income minus budget:{' '}
+                                                        {budget.leftOfIncome}
+                                                    </p>
+                                                )}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                    <p className="text-sm text-muted-foreground tabular-nums">
+                                        Spent a month in all spending
+                                        categories: {spent}.
+                                    </p>
+                                </section>
 
                                 <div>
                                     <Button type="submit" disabled={processing}>
@@ -230,7 +168,65 @@ export default function Budgets({
     );
 }
 
-function AmountCell({
+/** One category: its name, its tube, and an amount per level. */
+function BudgetCard({
+    line,
+    budgets,
+    errors,
+}: {
+    line: Line;
+    budgets: BudgetSummary[];
+    errors: Record<string, string>;
+}) {
+    const titleId = `budget-line-${line.categoryId}`;
+
+    return (
+        <li
+            aria-labelledby={titleId}
+            className="grid gap-x-7 gap-y-4 rounded-2xl border bg-card p-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]"
+        >
+            <div className="flex min-w-0 flex-col gap-3">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <h2
+                        id={titleId}
+                        className="font-display text-lg leading-tight font-extrabold"
+                    >
+                        {line.name}
+                    </h2>
+                    <GroupTag group={line.groupKey}>
+                        {line.group}
+                        {line.oneOff && ', one-off'}
+                    </GroupTag>
+                </div>
+                <p className="flex flex-wrap justify-between gap-x-4 font-semibold">
+                    <span className="font-normal text-muted-foreground">
+                        Spent a month
+                    </span>
+                    <span className="tabular-nums">{line.spent}</span>
+                </p>
+                {line.tube && <TubeMeter tube={line.tube} />}
+            </div>
+
+            <div className="grid gap-3 min-[26rem]:grid-cols-3">
+                {line.levels.map((level, index) => (
+                    <AmountField
+                        key={level.budgetId}
+                        line={line}
+                        level={level}
+                        budget={budgets[index].name}
+                        error={
+                            errors[
+                                `amounts.${level.budgetId}.${line.categoryId}`
+                            ]
+                        }
+                    />
+                ))}
+            </div>
+        </li>
+    );
+}
+
+function AmountField({
     line,
     level,
     budget,
@@ -248,9 +244,13 @@ function AmountCell({
             .join(' ') || undefined;
 
     return (
-        <td className="px-3 py-2">
-            <label htmlFor={id} className="sr-only">
-                {budget} budget for {line.name}, euros a month
+        <div className="min-w-0">
+            <label htmlFor={id} className="mb-1 block text-sm font-semibold">
+                {budget}
+                <span className="sr-only">
+                    {' '}
+                    budget for {line.name}, euros a month
+                </span>
             </label>
             <Input
                 id={id}
@@ -261,12 +261,11 @@ function AmountCell({
                 autoComplete="off"
                 aria-invalid={error ? true : undefined}
                 aria-describedby={describedBy}
-                className="w-28"
             />
             {level.verdict && (
                 <span
                     id={`${id}-verdict`}
-                    className={`mt-1 block text-xs ${level.over ? 'font-semibold' : 'text-muted-foreground'}`}
+                    className={`mt-1 block text-xs tabular-nums ${level.over ? 'font-semibold text-alarm' : 'text-muted-foreground'}`}
                 >
                     {level.over && 'Warning: '}
                     {level.verdict}
@@ -280,7 +279,7 @@ function AmountCell({
                     {error}
                 </span>
             )}
-        </td>
+        </div>
     );
 }
 

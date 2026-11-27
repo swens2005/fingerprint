@@ -184,6 +184,25 @@ test('the budgets page says over or under in words', function () {
             ->where('income', '€2,500.00'));
 });
 
+test('a category with budgets gets a test tube, one without does not', function () {
+    [$conservative, $normal] = Budget::levels()->all();
+    BudgetLine::create(['budget_id' => $conservative->id, 'category_id' => $this->groceries->id, 'amount_cents' => 20_000]);
+    BudgetLine::create(['budget_id' => $normal->id, 'category_id' => $this->groceries->id, 'amount_cents' => 30_050]);
+
+    $this->get(route('budgets.index', ['from' => '2026-01', 'to' => '2026-03']))
+        ->assertInertia(fn (AssertableInertia $page) => $page
+            ->where('lines.0.tube', null)
+            ->where('lines.1.groupKey', 'food')
+            ->where('lines.1.tube.fill', 792)
+            ->where('lines.1.tube.over', false)
+            ->where('lines.1.tube.marks', [
+                ['name' => 'Conservative', 'at' => 594],
+                ['name' => 'Normal', 'at' => 892],
+            ])
+            ->where('lines.1.tube.label', '€266.83 spent a month. Budgets: Conservative €200.00, Normal €300.50.')
+            ->where('lines.1.tube.says', 'Within the Normal budget.'));
+});
+
 test('amounts are saved as cents, changed and cleared', function () {
     [$conservative, $normal] = Budget::levels()->all();
     BudgetLine::create(['budget_id' => $normal->id, 'category_id' => $this->rent->id, 'amount_cents' => 90_000]);

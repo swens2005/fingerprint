@@ -6,6 +6,7 @@ use App\Models\Budget;
 use App\Models\BudgetLine;
 use App\Models\Category;
 use App\Reports\BudgetComparison;
+use App\Reports\Meter;
 use App\Reports\Period;
 use App\Support\Money\Money;
 use Illuminate\Http\RedirectResponse;
@@ -38,6 +39,7 @@ class BudgetController extends Controller
                 'categoryId' => $line['categoryId'],
                 'name' => $line['name'],
                 'group' => $line['group'],
+                'groupKey' => $line['groupKey'],
                 'oneOff' => $line['oneOff'],
                 'spent' => Money::format($line['spent']),
                 'levels' => array_map(fn (array $level): array => [
@@ -46,6 +48,10 @@ class BudgetController extends Controller
                     'verdict' => $level['difference'] === null ? null : self::verdict($level['difference']),
                     'over' => $level['difference'] !== null && $level['difference'] > 0,
                 ], $line['levels']),
+                'tube' => Meter::for($line['spent'], array_map(fn (array $level, array $budget): array => [
+                    'name' => $budget['name'],
+                    'amount' => $level['amount'],
+                ], $line['levels'], $data['budgets'])),
             ], $data['lines']),
             'spent' => Money::format($data['spent']),
             'income' => Money::format($data['income']),
