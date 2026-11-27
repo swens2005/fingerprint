@@ -9,10 +9,6 @@ export type Tube = {
 
 const percent = (thousandths: number) => `${thousandths / 10}%`;
 
-/** "Conservative" does not fit under a mark; "Cons." does. */
-const short = (name: string) =>
-    name.length > 6 ? `${name.slice(0, 4)}.` : name;
-
 /**
  * A test tube lying on its side: the liquid is what was spent, the marks
  * are the budgets. The drawing has a text alternative, and the sentence
@@ -35,13 +31,15 @@ export function TubeMeter({ tube }: { tube: Tube }) {
                     <i key={mark.name} style={{ left: percent(mark.at) }} />
                 ))}
             </div>
-            <div className="tube-marks" aria-hidden="true">
-                {tube.marks.map((mark) => (
-                    <span key={mark.name} style={{ left: percent(mark.at) }}>
-                        {short(mark.name)}
-                    </span>
-                ))}
-            </div>
+            {/* Which mark is which, from left to right. Hidden from screen
+                readers: the tube's label already reads the amounts. */}
+            <p className="tube-marks" aria-hidden="true">
+                Marks:{' '}
+                {tube.marks
+                    .toSorted((a, b) => a.at - b.at)
+                    .map((mark) => mark.name)
+                    .join(' · ')}
+            </p>
             <p
                 className={
                     tube.over

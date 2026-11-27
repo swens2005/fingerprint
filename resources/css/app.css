@@ -289,26 +289,11 @@
         background: var(--foreground);
     }
     .tube-marks {
-        position: relative;
-        height: 1.3em;
         font-size: 0.65rem;
         font-weight: 600;
         letter-spacing: 0.08em;
         text-transform: uppercase;
         color: var(--muted-foreground);
-    }
-    .tube-marks span {
-        position: absolute;
-        transform: translateX(-50%);
-        white-space: nowrap;
-    }
-    .tube-marks span:first-child {
-        transform: translateX(-100%);
-        padding-right: 5px;
-    }
-    .tube-marks span:last-child {
-        transform: none;
-        padding-left: 5px;
     }
 }
 

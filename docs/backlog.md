@@ -18,6 +18,8 @@ lands here instead of in the build.
   (autofill note). Fix in the accessibility pass.
 - Recurring payments: weekly and quarterly intervals; two payments of the
   same amount to one name on the same day (now not found); a run with one
-  skipped payment; an "expected in the next 30 days" list on the overview.
+  skipped payment.
 - A backup button that writes a dated copy of the database to a folder the
   owner picks.
+- Error pages (404, 500) in the lab look; they are still the framework
+  default on white.
