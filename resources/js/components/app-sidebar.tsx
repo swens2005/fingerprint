@@ -1,5 +1,7 @@
 import { Link } from '@inertiajs/react';
-import { LayoutGrid } from 'lucide-react';
+import { LayoutGrid, List, Upload } from 'lucide-react';
+import ImportController from '@/actions/App/Http/Controllers/ImportController';
+import TransactionController from '@/actions/App/Http/Controllers/TransactionController';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
@@ -21,6 +23,16 @@ const mainNavItems: NavItem[] = [
         title: 'Overview',
         href: overview(),
         icon: LayoutGrid,
+    },
+    {
+        title: 'Transactions',
+        href: TransactionController.index(),
+        icon: List,
+    },
+    {
+        title: 'Import',
+        href: ImportController.index(),
+        icon: Upload,
     },
 ];
 
