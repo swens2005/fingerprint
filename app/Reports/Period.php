@@ -22,11 +22,12 @@ final readonly class Period
     /**
      * From two "2026-01" texts. Anything missing or wrong falls back to
      * the last six months that have transactions. A range the wrong way
-     * round is turned, and a very long one is cut at 36 months.
+     * round is turned, and a very long one is cut at 36 months. Another
+     * fallback can be given.
      */
-    public static function from(?string $from, ?string $to): self
+    public static function from(?string $from, ?string $to, ?self $fallback = null): self
     {
-        $default = self::default();
+        $default = $fallback ?? self::default();
         $first = self::month($from) ?? $default->first;
         $last = self::month($to) ?? $default->last;
 
@@ -54,6 +55,25 @@ final readonly class Period
         }
 
         return new self($first, $last);
+    }
+
+    /**
+     * The last $count months of this period, or all of it when it is
+     * shorter.
+     */
+    public function tail(int $count): self
+    {
+        $first = $this->last->subMonths(max($count, 1) - 1);
+
+        return new self($first->lessThan($this->first) ? $this->first : $first, $this->last);
+    }
+
+    /**
+     * As many months, right before this period.
+     */
+    public function before(): self
+    {
+        return new self($this->first->subMonths($this->count()), $this->first->subMonths(1));
     }
 
     /**

@@ -1,5 +1,6 @@
 import { Link } from '@inertiajs/react';
 import {
+    ArrowLeftRight,
     ChartColumn,
     LayoutGrid,
     PiggyBank,
@@ -11,6 +12,7 @@ import {
 } from 'lucide-react';
 import BudgetController from '@/actions/App/Http/Controllers/BudgetController';
 import CategoryController from '@/actions/App/Http/Controllers/CategoryController';
+import CompareController from '@/actions/App/Http/Controllers/CompareController';
 import ImportController from '@/actions/App/Http/Controllers/ImportController';
 import RecurringController from '@/actions/App/Http/Controllers/RecurringController';
 import ReportController from '@/actions/App/Http/Controllers/ReportController';
@@ -42,6 +44,11 @@ const mainNavItems: NavItem[] = [
         title: 'Report',
         href: ReportController.index(),
         icon: ChartColumn,
+    },
+    {
+        title: 'Compare',
+        href: CompareController.index(),
+        icon: ArrowLeftRight,
     },
     {
         title: 'Budgets',

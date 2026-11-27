@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\BudgetController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\CompareController;
 use App\Http\Controllers\ImportController;
 use App\Http\Controllers\OverviewController;
 use App\Http\Controllers\RecurringController;
@@ -19,6 +20,8 @@ Route::middleware('auth')->group(function () {
     Route::post('imports', [ImportController::class, 'store'])->name('imports.store');
 
     Route::get('reports', [ReportController::class, 'index'])->name('reports.index');
+
+    Route::get('compare', [CompareController::class, 'index'])->name('compare.index');
 
     Route::get('budgets', [BudgetController::class, 'index'])->name('budgets.index');
     Route::put('budgets', [BudgetController::class, 'update'])->name('budgets.update');
