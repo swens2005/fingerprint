@@ -1,0 +1,124 @@
+# Every push and pull request: secret scan, code style, static analysis,
+# unit tests, a production build, and Pest against MariaDB 11.4 (what the
+# public demo will run on). Nothing is deployed from here yet: the real app
+# runs only on its owner's computer, and the demo comes in Phase 5.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PHP_VERSION: '8.5'
+  PHP_EXTENSIONS: bcmath, gd, intl, pdo_mysql, pdo_sqlite
+  NODE_VERSION: '24'
+
+jobs:
+  secrets-scan:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # On a pull request the gitleaks action lists the pull request's
+    # commits, so it needs to read pull requests.
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  checks:
+    name: Lint, analyse, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      mariadb:
+        image: mariadb:11.4
+        env:
+          MARIADB_ROOT_PASSWORD: root
+          MARIADB_DATABASE: testing
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=10
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: ${{ env.PHP_VERSION }}
+          extensions: ${{ env.PHP_EXTENSIONS }}
+          tools: composer:v2
+          coverage: none
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install PHP dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Install JS dependencies
+        run: npm ci
+
+      # Typed route helpers in resources/js/{routes,actions} are generated and
+      # git-ignored; tsc and the linter need them before the build runs.
+      - name: Generate Wayfinder route helpers
+        run: php artisan wayfinder:generate --with-form --no-interaction
+
+      - name: Pint (code style)
+        run: vendor/bin/pint --test
+
+      - name: Larastan (static analysis)
+        run: vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+
+      - name: Lint and format (Vite+ / Oxlint)
+        run: npm run check
+
+      - name: TypeScript
+        run: npm run types:check
+
+      - name: Unit tests (Vitest)
+        env:
+          LARAVEL_BYPASS_ENV_CHECK: '1'
+        run: npm run test:js
+
+      - name: Production build
+        run: npm run build
+
+      # The demo's MariaDB defaults to MyISAM; mirror that so a migration
+      # that forgets the InnoDB engine setting fails here.
+      - name: Match the host's default storage engine
+        run: mysql -h 127.0.0.1 -uroot -proot -e "SET GLOBAL default_storage_engine = 'MyISAM'"
+
+      # Tests take their settings from phpunit.xml and the env below; the empty
+      # file only stops PHPUnit reporting dotenv's failed read for every test.
+      - name: Create empty environment file
+        run: touch .env
+
+      - name: Pest (against MariaDB 11.4)
+        env:
+          DB_CONNECTION: mariadb
+          DB_HOST: 127.0.0.1
+          DB_PORT: 3306
+          DB_DATABASE: testing
+          DB_USERNAME: root
+          DB_PASSWORD: root
+        run: php artisan test --compact --display-warnings --display-deprecations
