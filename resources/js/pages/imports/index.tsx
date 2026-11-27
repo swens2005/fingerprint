@@ -1,4 +1,5 @@
 import { Form, Head } from '@inertiajs/react';
+import { PageHeader } from '@/components/page-header';
 import ImportController from '@/actions/App/Http/Controllers/ImportController';
 import { FormField, focusFirstError } from '@/components/form-field';
 import { Button } from '@/components/ui/button';
@@ -25,13 +26,12 @@ export default function Imports({ imports }: Props) {
             <Head title="Import" />
 
             <div className="flex flex-col gap-8 p-4">
-                <div className="flex flex-col gap-2">
-                    <h1 className="text-xl font-semibold">Import</h1>
-                    <p className="max-w-prose text-muted-foreground">
+                <PageHeader label="New evidence" title="Import">
+                    <p className="max-w-prose">
                         Add a bank export. Transactions that are already here
                         are skipped, so files may overlap.
                     </p>
-                </div>
+                </PageHeader>
 
                 <Form
                     {...ImportController.store.form()}

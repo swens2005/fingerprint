@@ -1,4 +1,5 @@
 import { Head, Link } from '@inertiajs/react';
+import { PageHeader } from '@/components/page-header';
 import ImportController from '@/actions/App/Http/Controllers/ImportController';
 import ReportController from '@/actions/App/Http/Controllers/ReportController';
 import TransactionController from '@/actions/App/Http/Controllers/TransactionController';
@@ -26,7 +27,7 @@ export default function Overview({
             <Head title="Overview" />
 
             <div className="flex max-w-prose flex-col gap-4 p-4">
-                <h1 className="text-xl font-semibold">Overview</h1>
+                <PageHeader label="The desk" title="Overview" />
 
                 {transactions === 0 ? (
                     <p>

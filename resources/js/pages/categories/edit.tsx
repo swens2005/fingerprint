@@ -1,4 +1,5 @@
 import { Form, Head, Link } from '@inertiajs/react';
+import { PageHeader } from '@/components/page-header';
 import CategoryController from '@/actions/App/Http/Controllers/CategoryController';
 import { CategoryFields } from '@/components/category-fields';
 import { focusFirstError } from '@/components/form-field';
@@ -27,7 +28,10 @@ export default function EditCategory({
             <Head title={`Edit ${category.name}`} />
 
             <div className="flex max-w-xl flex-col gap-8 p-4">
-                <h1 className="text-xl font-semibold">Edit {category.name}</h1>
+                <PageHeader
+                    label="Evidence tags"
+                    title={`Edit ${category.name}`}
+                />
 
                 <Form
                     {...CategoryController.update.form(category.id)}

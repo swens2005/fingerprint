@@ -1,5 +1,5 @@
 import type { InertiaLinkProps } from '@inertiajs/react';
-import type { LucideIcon } from 'lucide-react';
+import type { ComponentType, SVGProps } from 'react';
 
 export type BreadcrumbItem = {
     title: string;
@@ -9,6 +9,8 @@ export type BreadcrumbItem = {
 export type NavItem = {
     title: string;
     href: NonNullable<InertiaLinkProps['href']>;
-    icon?: LucideIcon | null;
+    icon?: ComponentType<SVGProps<SVGSVGElement>> | null;
+    /** Shows the number of unsorted transactions next to the title. */
+    count?: 'unsorted';
     isActive?: boolean;
 };

@@ -1,4 +1,5 @@
 import { Form, Head, Link } from '@inertiajs/react';
+import { PageHeader } from '@/components/page-header';
 import RuleController from '@/actions/App/Http/Controllers/RuleController';
 import { focusById, focusFirstError } from '@/components/form-field';
 import { RuleFields } from '@/components/rule-fields';
@@ -24,15 +25,14 @@ export default function Rules({ rules, categories, start }: Props) {
             <Head title="Rules" />
 
             <div className="flex flex-col gap-8 p-4">
-                <div className="flex flex-col gap-2">
-                    <h1 className="text-xl font-semibold">Rules</h1>
-                    <p className="max-w-prose text-muted-foreground">
+                <PageHeader label="Known prints" title="Rules">
+                    <p className="max-w-prose">
                         A rule sorts every transaction whose name or note
                         contains its text. Rules are tried from the top; the
                         first one that fits wins. Transactions you sorted by
                         hand are left alone.
                     </p>
-                </div>
+                </PageHeader>
 
                 <section
                     aria-labelledby="add-heading"

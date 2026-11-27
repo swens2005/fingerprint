@@ -1,4 +1,5 @@
 import { Form, Head, Link } from '@inertiajs/react';
+import { PageHeader } from '@/components/page-header';
 import RuleController from '@/actions/App/Http/Controllers/RuleController';
 import TransactionController from '@/actions/App/Http/Controllers/TransactionController';
 import { focusById, selectClassName } from '@/components/form-field';
@@ -52,8 +53,7 @@ export default function Transactions({
             <Head title="Transactions" />
 
             <div className="flex flex-col gap-6 p-4">
-                <div className="flex flex-col gap-2">
-                    <h1 className="text-xl font-semibold">Transactions</h1>
+                <PageHeader label="The evidence" title="Transactions">
                     {unsorted > 0 && filter !== 'unsorted' && (
                         <p>
                             <Link
@@ -68,7 +68,7 @@ export default function Transactions({
                             </Link>
                         </p>
                     )}
-                </div>
+                </PageHeader>
 
                 <Form
                     {...TransactionController.index.form()}

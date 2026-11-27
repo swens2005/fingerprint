@@ -1,4 +1,5 @@
 import { Form, Head, Link } from '@inertiajs/react';
+import { PageHeader } from '@/components/page-header';
 import RuleController from '@/actions/App/Http/Controllers/RuleController';
 import { focusFirstError } from '@/components/form-field';
 import { RuleFields } from '@/components/rule-fields';
@@ -16,8 +17,7 @@ export default function EditRule({ rule, categories, reach }: Props) {
             <Head title="Edit rule" />
 
             <div className="flex max-w-xl flex-col gap-8 p-4">
-                <div className="flex flex-col gap-2">
-                    <h1 className="text-xl font-semibold">Edit rule</h1>
+                <PageHeader label="Known prints" title="Edit rule">
                     <p className="text-muted-foreground">
                         This text is found in{' '}
                         {reach === 1
@@ -25,7 +25,7 @@ export default function EditRule({ rule, categories, reach }: Props) {
                             : `${reach} transactions`}
                         . An earlier rule may sort some of them first.
                     </p>
-                </div>
+                </PageHeader>
 
                 <Form
                     {...RuleController.update.form(rule.id)}

@@ -1,17 +1,35 @@
 @import 'tailwindcss';
 
 @import 'tw-animate-css';
+@import './fonts.css';
 
 @source '../views';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 
+/* The starter kit's `dark:` classes are the only look: <html> carries
+   the class for good. */
 @custom-variant dark (&:is(.dark *));
 
 @theme {
     --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
-        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
-        'Noto Color Emoji';
+        'Figtree', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+        'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Bricolage Grotesque', 'Arial Black', sans-serif;
+
+    /* The lab's own colors, next to the starter kit's names below. */
+    --color-night: var(--night);
+    --color-wall: var(--wall);
+    --color-rim: var(--rim);
+    --color-steel: var(--steel);
+    --color-teal: var(--teal);
+    --color-lamp: var(--lamp);
+    --color-alarm: var(--alarm);
+    --color-string: var(--string);
+    --color-paper: var(--paper);
+    --color-paper-edge: var(--paper-edge);
+    --color-ink: var(--ink);
+    --color-ink-soft: var(--ink-soft);
+    --color-ink-red: var(--ink-red);
 
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
@@ -61,75 +79,58 @@
     --color-sidebar-ring: var(--sidebar-ring);
 }
 
+/* One look: a modern forensic lab at night (story 16). Every text pair
+   was checked for WCAG AA contrast when the style sheet was made. */
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --destructive-foreground: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.87 0 0);
-    --chart-1: oklch(0.646 0.222 41.116);
-    --chart-2: oklch(0.6 0.118 184.704);
-    --chart-3: oklch(0.398 0.07 227.392);
-    --chart-4: oklch(0.828 0.189 84.429);
-    --chart-5: oklch(0.769 0.188 70.08);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.87 0 0);
-}
+    color-scheme: dark;
 
-.dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.145 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.145 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.985 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.396 0.141 25.723);
-    --destructive-foreground: oklch(0.637 0.237 25.331);
-    --border: oklch(0.269 0 0);
-    --input: oklch(0.269 0 0);
-    --ring: oklch(0.439 0 0);
-    --chart-1: oklch(0.488 0.243 264.376);
-    --chart-2: oklch(0.696 0.17 162.48);
-    --chart-3: oklch(0.769 0.188 70.08);
-    --chart-4: oklch(0.627 0.265 303.9);
-    --chart-5: oklch(0.645 0.246 16.439);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.985 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(0.269 0 0);
-    --sidebar-ring: oklch(0.439 0 0);
+    --night: #0b1c2c; /* page */
+    --wall: #14293b; /* sidebar, panels */
+    --rim: #5d8ea6; /* borders of controls */
+    --steel: #a8d4ec; /* small labels */
+    --teal: #4fe0c8; /* links, meter liquid */
+    --lamp: #7ddc9a; /* under budget */
+    --alarm: #ff8478; /* red as text */
+    --string: #e0453f; /* red string: lines only, never text */
+    --paper: #f3e6c8; /* the case file */
+    --paper-edge: #e7d6ae;
+    --ink: #14232f; /* text on paper and on amber */
+    --ink-soft: #4a5560;
+    --ink-red: #8a2420;
+
+    --background: var(--night);
+    --foreground: #f6ecd4;
+    --card: #1b3549;
+    --card-foreground: #f6ecd4;
+    --popover: var(--wall);
+    --popover-foreground: #f6ecd4;
+    --primary: #f6b53f;
+    --primary-foreground: var(--ink);
+    --secondary: #cfe3ee;
+    --secondary-foreground: var(--ink);
+    --muted: var(--wall);
+    --muted-foreground: #b4c6c8;
+    --accent: #1b3549;
+    --accent-foreground: #f6ecd4;
+    --destructive: var(--alarm);
+    --destructive-foreground: var(--alarm);
+    --border: #2c4b62;
+    --input: var(--rim);
+    --ring: #f6b53f;
+    --chart-1: var(--teal);
+    --chart-2: #f6b53f;
+    --chart-3: var(--steel);
+    --chart-4: var(--lamp);
+    --chart-5: var(--alarm);
+    --radius: 0.75rem;
+    --sidebar: var(--wall);
+    --sidebar-foreground: #f6ecd4;
+    --sidebar-primary: #f6b53f;
+    --sidebar-primary-foreground: var(--ink);
+    --sidebar-accent: #1b3549;
+    --sidebar-accent-foreground: #f6ecd4;
+    --sidebar-border: #2c4b62;
+    --sidebar-ring: #f6b53f;
 }
 
 @layer base {
@@ -137,8 +138,44 @@
         @apply border-border;
     }
 
+    html {
+        /* 17 px: everything sized in rem grows with it. */
+        font-size: 106.25%;
+    }
+
     body {
         @apply bg-background text-foreground;
+    }
+
+    h1,
+    h2,
+    h3 {
+        text-wrap: balance;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--ring);
+        outline-offset: 2px;
+    }
+
+    /* Text links in a page are teal; on paper they are ink. */
+    main a.underline {
+        color: var(--teal);
+    }
+    main .case-file a.underline {
+        color: var(--ink);
+    }
+}
+
+@layer components {
+    /* The small lab name above a heading ("Case file"). */
+    .lab-label {
+        font-size: 0.72rem;
+        font-weight: 600;
+        line-height: 1.4;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--steel);
     }
 }
 

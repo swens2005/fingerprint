@@ -1,4 +1,5 @@
 import { Form, Head, Link } from '@inertiajs/react';
+import { PageHeader } from '@/components/page-header';
 import ReportController from '@/actions/App/Http/Controllers/ReportController';
 import TransactionController from '@/actions/App/Http/Controllers/TransactionController';
 import { PeriodFields } from '@/components/period-fields';
@@ -47,13 +48,12 @@ export default function Reports({
             <Head title="Report" />
 
             <div className="flex flex-col gap-6 p-4">
-                <div className="flex flex-col gap-2">
-                    <h1 className="text-xl font-semibold">Report</h1>
-                    <p className="max-w-prose text-muted-foreground">
+                <PageHeader label="Case file" title="Report">
+                    <p className="max-w-prose">
                         Money per category per month. Spending has a minus sign.
                         Refunds are counted in the category of the purchase.
                     </p>
-                </div>
+                </PageHeader>
 
                 <Form
                     {...ReportController.index.form()}

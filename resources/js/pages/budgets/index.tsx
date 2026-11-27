@@ -1,4 +1,5 @@
 import { Form, Head } from '@inertiajs/react';
+import { PageHeader } from '@/components/page-header';
 import BudgetController from '@/actions/App/Http/Controllers/BudgetController';
 import { focusFirstError } from '@/components/form-field';
 import { PeriodFields } from '@/components/period-fields';
@@ -54,14 +55,13 @@ export default function Budgets({
             <Head title="Budgets" />
 
             <div className="flex flex-col gap-6 p-4">
-                <div className="flex flex-col gap-2">
-                    <h1 className="text-xl font-semibold">Budgets</h1>
-                    <p className="max-w-prose text-muted-foreground">
+                <PageHeader label="The lab bench" title="Budgets">
+                    <p className="max-w-prose">
                         Three levels, each with an amount a month per category.
                         "Spent" is the monthly average over the months you
                         choose. Leave a field empty to set no amount.
                     </p>
-                </div>
+                </PageHeader>
 
                 <Form
                     {...BudgetController.index.form()}

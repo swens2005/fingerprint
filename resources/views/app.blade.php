@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dark">
     <head>
         <meta charset="utf-8">
         @isset($contentSecurityPolicy)
@@ -10,7 +10,8 @@
         <meta name="robots" content="noindex, nofollow">
 
         <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
-        <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+        <link rel="icon" href="{{ asset('favicon-96.png') }}" type="image/png" sizes="96x96">
+        <meta name="theme-color" content="#0b1c2c">
         <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
 
         @viteReactRefresh

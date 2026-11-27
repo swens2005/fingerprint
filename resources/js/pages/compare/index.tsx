@@ -1,4 +1,5 @@
 import { Form, Head, Link } from '@inertiajs/react';
+import { PageHeader } from '@/components/page-header';
 import CompareController from '@/actions/App/Http/Controllers/CompareController';
 import TransactionController from '@/actions/App/Http/Controllers/TransactionController';
 import { PeriodFields } from '@/components/period-fields';
@@ -45,14 +46,13 @@ export default function Compare({
             <Head title="Compare" />
 
             <div className="flex flex-col gap-6 p-4">
-                <div className="flex flex-col gap-2">
-                    <h1 className="text-xl font-semibold">Compare</h1>
-                    <p className="max-w-prose text-muted-foreground">
+                <PageHeader label="Side by side" title="Compare">
+                    <p className="max-w-prose">
                         Two periods next to each other: the monthly average per
                         category, and what changed. The largest change comes
                         first.
                     </p>
-                </div>
+                </PageHeader>
 
                 <Form
                     {...CompareController.index.form()}

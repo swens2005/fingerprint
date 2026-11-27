@@ -1,4 +1,5 @@
 import { Form, Head, Link } from '@inertiajs/react';
+import { PageHeader } from '@/components/page-header';
 import RecurringController from '@/actions/App/Http/Controllers/RecurringController';
 import TransactionController from '@/actions/App/Http/Controllers/TransactionController';
 import { focusById } from '@/components/form-field';
@@ -47,14 +48,13 @@ export default function Recurring({
             <Head title="Recurring" />
 
             <div className="flex flex-col gap-6 p-4">
-                <div className="flex flex-col gap-2">
-                    <h1 className="text-xl font-semibold">Recurring</h1>
-                    <p className="max-w-prose text-muted-foreground">
+                <PageHeader label="Repeat offenders" title="Recurring">
+                    <p className="max-w-prose">
                         Payments that come back: the same name, about the same
                         amount, at a steady interval. The list is worked out
                         again after every import.
                     </p>
-                </div>
+                </PageHeader>
 
                 <p
                     id="recurring-status"

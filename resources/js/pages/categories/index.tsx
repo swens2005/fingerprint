@@ -1,4 +1,5 @@
 import { Form, Head, Link } from '@inertiajs/react';
+import { PageHeader } from '@/components/page-header';
 import CategoryController from '@/actions/App/Http/Controllers/CategoryController';
 import { CategoryFields } from '@/components/category-fields';
 import { focusFirstError } from '@/components/form-field';
@@ -25,13 +26,12 @@ export default function Categories({ categories, groups }: Props) {
             <Head title="Categories" />
 
             <div className="flex flex-col gap-8 p-4">
-                <div className="flex flex-col gap-2">
-                    <h1 className="text-xl font-semibold">Categories</h1>
-                    <p className="max-w-prose text-muted-foreground">
+                <PageHeader label="Evidence tags" title="Categories">
+                    <p className="max-w-prose">
                         The lines of your budget. A one-off category (moving
                         house, a new couch) can be left out of reports.
                     </p>
-                </div>
+                </PageHeader>
 
                 {categories.length === 0 ? (
                     <p className="text-muted-foreground">

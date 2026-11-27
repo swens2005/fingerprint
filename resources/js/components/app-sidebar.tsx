@@ -1,15 +1,4 @@
 import { Link } from '@inertiajs/react';
-import {
-    ArrowLeftRight,
-    ChartColumn,
-    LayoutGrid,
-    PiggyBank,
-    List,
-    ListChecks,
-    Repeat,
-    Tags,
-    Upload,
-} from 'lucide-react';
 import BudgetController from '@/actions/App/Http/Controllers/BudgetController';
 import CategoryController from '@/actions/App/Http/Controllers/CategoryController';
 import CompareController from '@/actions/App/Http/Controllers/CompareController';
@@ -19,6 +8,17 @@ import ReportController from '@/actions/App/Http/Controllers/ReportController';
 import RuleController from '@/actions/App/Http/Controllers/RuleController';
 import TransactionController from '@/actions/App/Http/Controllers/TransactionController';
 import AppLogo from '@/components/app-logo';
+import {
+    BudgetsIcon,
+    CategoriesIcon,
+    CompareIcon,
+    ImportIcon,
+    OverviewIcon,
+    RecurringIcon,
+    ReportIcon,
+    RulesIcon,
+    TransactionsIcon,
+} from '@/components/lab-icons';
 import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
@@ -38,47 +38,48 @@ const mainNavItems: NavItem[] = [
     {
         title: 'Overview',
         href: overview(),
-        icon: LayoutGrid,
+        icon: OverviewIcon,
     },
     {
         title: 'Report',
         href: ReportController.index(),
-        icon: ChartColumn,
+        icon: ReportIcon,
     },
     {
         title: 'Compare',
         href: CompareController.index(),
-        icon: ArrowLeftRight,
+        icon: CompareIcon,
     },
     {
         title: 'Budgets',
         href: BudgetController.index(),
-        icon: PiggyBank,
+        icon: BudgetsIcon,
     },
     {
         title: 'Recurring',
         href: RecurringController.index(),
-        icon: Repeat,
+        icon: RecurringIcon,
     },
     {
         title: 'Transactions',
         href: TransactionController.index(),
-        icon: List,
+        icon: TransactionsIcon,
+        count: 'unsorted',
     },
     {
         title: 'Categories',
         href: CategoryController.index(),
-        icon: Tags,
+        icon: CategoriesIcon,
     },
     {
         title: 'Rules',
         href: RuleController.index(),
-        icon: ListChecks,
+        icon: RulesIcon,
     },
     {
         title: 'Import',
         href: ImportController.index(),
-        icon: Upload,
+        icon: ImportIcon,
     },
 ];
 
