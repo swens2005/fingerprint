@@ -119,6 +119,9 @@ php artisan migrate --force --no-interaction
 if ($LASTEXITCODE -ne 0) { throw 'Migrations failed.' }
 php artisan fingerprint:owner
 if ($LASTEXITCODE -ne 0) { throw 'Setting up your account failed.' }
+# General categories and rules, only when there are none yet.
+php artisan fingerprint:rules starter
+if ($LASTEXITCODE -ne 0) { throw 'Installing the starter categories failed.' }
 
 if (-not (Test-Path (Join-Path $root 'public\build\manifest.json'))) {
     npm run build

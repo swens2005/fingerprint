@@ -1,6 +1,16 @@
 import { Link, usePage } from '@inertiajs/react';
-import { LayoutGrid, List, Menu, Search, Upload } from 'lucide-react';
+import {
+    LayoutGrid,
+    List,
+    ListChecks,
+    Menu,
+    Search,
+    Tags,
+    Upload,
+} from 'lucide-react';
+import CategoryController from '@/actions/App/Http/Controllers/CategoryController';
 import ImportController from '@/actions/App/Http/Controllers/ImportController';
+import RuleController from '@/actions/App/Http/Controllers/RuleController';
 import TransactionController from '@/actions/App/Http/Controllers/TransactionController';
 import AppLogo from '@/components/app-logo';
 import AppLogoIcon from '@/components/app-logo-icon';
@@ -51,6 +61,16 @@ const mainNavItems: NavItem[] = [
         title: 'Transactions',
         href: TransactionController.index(),
         icon: List,
+    },
+    {
+        title: 'Categories',
+        href: CategoryController.index(),
+        icon: Tags,
+    },
+    {
+        title: 'Rules',
+        href: RuleController.index(),
+        icon: ListChecks,
     },
     {
         title: 'Import',

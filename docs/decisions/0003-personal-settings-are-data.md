@@ -31,7 +31,7 @@ Rules that follow from this:
   and generic words (a supermarket chain, "insurance"), never a private
   person or a small local payee.
 - Personal rules can be loaded from a file in the data folder with
-  `php artisan fingerprint:rules-import`, so they can be kept and restored
+  `php artisan fingerprint:rules import <file>`, so they can be kept and restored
   without ever being in the repo.
 - Stories, ADRs and commit messages describe behavior, with made-up
   examples.

@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ImportController;
+use App\Http\Controllers\RuleController;
 use App\Http\Controllers\TransactionController;
 use Illuminate\Support\Facades\Route;
 
@@ -13,6 +15,12 @@ Route::middleware('auth')->group(function () {
     Route::post('imports', [ImportController::class, 'store'])->name('imports.store');
 
     Route::get('transactions', [TransactionController::class, 'index'])->name('transactions.index');
+    Route::patch('transactions/{transaction}/category', [TransactionController::class, 'categorize'])->name('transactions.categorize');
+
+    Route::resource('categories', CategoryController::class)->except(['create', 'show']);
+
+    Route::resource('rules', RuleController::class)->except(['create', 'show']);
+    Route::patch('rules/{rule}/move', [RuleController::class, 'move'])->name('rules.move');
 });
 
 require __DIR__.'/settings.php';

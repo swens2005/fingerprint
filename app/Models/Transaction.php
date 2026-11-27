@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Categorize\Categorizer;
 use Carbon\CarbonImmutable;
 use Database\Factories\TransactionFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -24,15 +25,20 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $memo
  * @property string $description
  * @property string $fingerprint
+ * @property int|null $category_id
+ * @property int|null $rule_id
+ * @property string|null $category_source
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property-read Account $account
  * @property-read Import $import
+ * @property-read Category|null $category
+ * @property-read Rule|null $rule
  */
 #[Fillable([
     'account_id', 'import_id', 'booked_on', 'value_date', 'amount_cents',
     'balance_after_cents', 'kind', 'counterparty', 'memo', 'description',
-    'fingerprint',
+    'fingerprint', 'category_id', 'rule_id', 'category_source',
 ])]
 class Transaction extends Model
 {
@@ -47,7 +53,14 @@ class Transaction extends Model
             'value_date' => 'immutable_date',
             'amount_cents' => 'integer',
             'balance_after_cents' => 'integer',
+            'category_id' => 'integer',
+            'rule_id' => 'integer',
         ];
+    }
+
+    public function sortedByHand(): bool
+    {
+        return $this->category_source === Categorizer::BY_HAND;
     }
 
     /** @return BelongsTo<Account, $this> */
@@ -60,5 +73,17 @@ class Transaction extends Model
     public function import(): BelongsTo
     {
         return $this->belongsTo(Import::class);
+    }
+
+    /** @return BelongsTo<Category, $this> */
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(Category::class);
+    }
+
+    /** @return BelongsTo<Rule, $this> */
+    public function rule(): BelongsTo
+    {
+        return $this->belongsTo(Rule::class);
     }
 }

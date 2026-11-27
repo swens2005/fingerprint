@@ -2,6 +2,7 @@
 
 namespace App\Import;
 
+use App\Categorize\Categorizer;
 use App\Import\AbnAmro\DescriptionParser;
 use App\Import\AbnAmro\XlsReader;
 use App\Models\Account;
@@ -18,6 +19,7 @@ class Importer
     public function __construct(
         private readonly XlsReader $reader,
         private readonly DescriptionParser $parser,
+        private readonly Categorizer $categorizer,
     ) {}
 
     /**
@@ -40,6 +42,9 @@ class Importer
         }
 
         $import = DB::transaction(fn (): Import => $this->store($rows, $fileName, $fileHash));
+
+        // New transactions are sorted by the rules straight away.
+        $this->categorizer->apply(Transaction::query()->where('import_id', $import->id));
 
         return new ImportResult($import, alreadyImported: false);
     }
