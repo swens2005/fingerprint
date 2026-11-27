@@ -1,4 +1,5 @@
 import { Form, Head, Link } from '@inertiajs/react';
+import { GroupTag } from '@/components/group-tag';
 import { PageHeader } from '@/components/page-header';
 import ReportController from '@/actions/App/Http/Controllers/ReportController';
 import TransactionController from '@/actions/App/Http/Controllers/TransactionController';
@@ -87,84 +88,103 @@ export default function Reports({
                 </p>
 
                 {!empty && (
-                    <div
-                        role="region"
-                        aria-label="Report, scrolls sideways"
-                        tabIndex={0}
-                        className="relative overflow-x-auto rounded-md border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                    <section
+                        aria-labelledby="case-file-title"
+                        className="case-file flex min-w-0 flex-col gap-3"
                     >
-                        <table className="w-full text-left text-sm">
-                            <caption className="sr-only">
-                                Money per category per month, {periodLabel}
-                            </caption>
-                            <thead className="border-b bg-muted/50">
-                                <tr>
-                                    <th scope="col" className="px-3 py-2">
-                                        Category
-                                    </th>
-                                    {months.map((month) => (
+                        <h2
+                            id="case-file-title"
+                            className="font-display text-xl leading-tight font-extrabold first-letter:uppercase"
+                        >
+                            {periodLabel}
+                        </h2>
+                        <div
+                            role="region"
+                            aria-label="Report, scrolls sideways"
+                            tabIndex={0}
+                            className="relative overflow-x-auto"
+                        >
+                            <table className="w-full text-left text-sm">
+                                <caption className="sr-only">
+                                    Money per category per month, {periodLabel}
+                                </caption>
+                                <thead className="border-b text-xs tracking-widest text-ink-soft uppercase">
+                                    <tr>
+                                        <th scope="col" className="px-3 py-2">
+                                            Category
+                                        </th>
+                                        {months.map((month) => (
+                                            <th
+                                                key={month.key}
+                                                scope="col"
+                                                className="px-3 py-2 text-right whitespace-nowrap"
+                                            >
+                                                {month.label}
+                                            </th>
+                                        ))}
                                         <th
-                                            key={month.key}
+                                            scope="col"
+                                            className="px-3 py-2 text-right"
+                                        >
+                                            Total
+                                        </th>
+                                        <th
                                             scope="col"
                                             className="px-3 py-2 text-right whitespace-nowrap"
                                         >
-                                            {month.label}
-                                        </th>
-                                    ))}
-                                    <th
-                                        scope="col"
-                                        className="px-3 py-2 text-right"
-                                    >
-                                        Total
-                                    </th>
-                                    <th
-                                        scope="col"
-                                        className="px-3 py-2 text-right whitespace-nowrap"
-                                    >
-                                        Per month
-                                    </th>
-                                </tr>
-                            </thead>
-                            {sections.map((section) => (
-                                <tbody key={section.group} className="border-b">
-                                    <tr className="bg-muted/30">
-                                        <th
-                                            scope="colgroup"
-                                            colSpan={months.length + 3}
-                                            className="px-3 py-2 text-xs font-semibold tracking-wide uppercase"
-                                        >
-                                            {section.label}
+                                            Per month
                                         </th>
                                     </tr>
-                                    {section.rows.map((row) => (
+                                </thead>
+                                {sections.map((section) => (
+                                    <tbody
+                                        key={section.group}
+                                        className="border-b"
+                                    >
+                                        <tr>
+                                            <th
+                                                scope="colgroup"
+                                                colSpan={months.length + 3}
+                                                className="border-b-2 border-ink! px-3 pt-4 pb-2"
+                                            >
+                                                <GroupTag group={section.group}>
+                                                    {section.label}
+                                                </GroupTag>
+                                            </th>
+                                        </tr>
+                                        {section.rows.map((row) => (
+                                            <ReportRow
+                                                key={row.id}
+                                                row={row}
+                                                link={
+                                                    row.id === null
+                                                        ? undefined
+                                                        : String(row.id)
+                                                }
+                                            />
+                                        ))}
+                                        {section.rows.length > 1 && (
+                                            <ReportRow
+                                                row={section.totals}
+                                                strong
+                                            />
+                                        )}
+                                    </tbody>
+                                ))}
+                                <tbody>
+                                    {unsorted && (
                                         <ReportRow
-                                            key={row.id}
-                                            row={row}
-                                            link={
-                                                row.id === null
-                                                    ? undefined
-                                                    : String(row.id)
-                                            }
-                                        />
-                                    ))}
-                                    {section.rows.length > 1 && (
-                                        <ReportRow
-                                            row={section.totals}
-                                            strong
+                                            row={unsorted}
+                                            link="unsorted"
                                         />
                                     )}
+                                    <ReportRow row={income} strong />
+                                    <ReportRow row={spending} strong />
+                                    <ReportRow row={net} strong />
                                 </tbody>
-                            ))}
-                            <tbody>
-                                {unsorted && (
-                                    <ReportRow row={unsorted} link="unsorted" />
-                                )}
-                                <ReportRow row={income} strong />
-                                <ReportRow row={spending} strong />
-                                <ReportRow row={net} strong />
-                            </tbody>
-                        </table>
-                    </div>
+                            </table>
+                        </div>
+                    </section>
                 )}
             </div>
         </>
@@ -183,7 +203,9 @@ function ReportRow({
     return (
         <tr
             className={
-                strong ? 'border-t font-semibold' : 'border-t first:border-0'
+                strong
+                    ? 'border-t bg-ink/5 font-semibold'
+                    : 'border-t first:border-0'
             }
         >
             <th
@@ -203,7 +225,7 @@ function ReportRow({
                     row.name
                 )}
                 {row.oneOff && (
-                    <span className="text-muted-foreground"> (one-off)</span>
+                    <span className="text-ink-soft"> (one-off)</span>
                 )}
             </th>
             {row.cells.map((cell, index) => (
