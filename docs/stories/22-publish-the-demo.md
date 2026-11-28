@@ -35,7 +35,7 @@ to publish it by itself, so that the demo always shows the current app.
       "demo". Nothing is printed or saved.
 - [x] A shared link shows a picture, a title and one line about the app
       (`public/og.jpg`, 1200 x 630).
-- [ ] The owner has made the database, run the script and added the
+- [x] The owner has made the database, run the script and added the
       scheduler line on the host.
 - [ ] The demo is live: checked in a browser at 1280 and 320 px, with no
       console error and no blocked script or style.
