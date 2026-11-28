@@ -4,8 +4,11 @@ namespace App\Providers;
 
 use App\Demo\Demo;
 use Carbon\CarbonImmutable;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 
@@ -25,6 +28,13 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureDefaults();
+        $this->configureRateLimiting();
+    }
+
+    protected function configureRateLimiting(): void
+    {
+        // CI calls this once per deploy; anything more is a guess at the token.
+        RateLimiter::for('deploy', fn (Request $request) => Limit::perMinute(5)->by($request->ip()));
     }
 
     /**

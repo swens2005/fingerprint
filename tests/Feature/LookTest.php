@@ -27,7 +27,7 @@ test('a visitor who is not signed in gets no count', function () {
 test('the icons the page links to exist', function () {
     $html = $this->get(route('login'))->assertOk()->getContent();
 
-    foreach (['favicon.ico', 'favicon-96.png', 'apple-touch-icon.png'] as $icon) {
+    foreach (['favicon.ico', 'favicon-96.png', 'apple-touch-icon.png', 'og.jpg'] as $icon) {
         expect($html)->toContain($icon);
         expect(public_path($icon))->toBeFile();
     }

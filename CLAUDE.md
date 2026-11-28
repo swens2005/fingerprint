@@ -2,8 +2,9 @@
 
 A personal finance manager: it imports bank exports, sorts every transaction
 into a category by rules, reports per month and compares spending with three
-budgets. One user. The real app runs on its owner's computer; a public demo
-with made-up data comes in Phase 5.
+budgets. One user. The real app runs on its owner's computer. A public demo
+with made-up data is published at `codelaunch.nl/fingerprint` by a push to
+`main` (ADR 0006, ADR 0007); the real app is never deployed.
 
 ## This repo is public
 
@@ -107,6 +108,13 @@ with `&&`, never `;`, so a failure stops the commit.
 - **PHP's built-in server and `sockets`:** with the `sockets` extension
   loaded, `php -S` (so also `artisan serve`) fails. `run-local.ps1` serves
   with a copy of php.ini that leaves it out.
+- **The demo lives under `/fingerprint`.** The deploy builds with
+  `APP_URL` and `ASSET_URL` set to that address and without
+  `FINGERPRINT_DEMO`: with demo mode on there are no two-factor routes
+  and the build fails. Never write a link by hand; use Wayfinder.
+- **The deploy's reset** (`POST /_deploy/reset`) cannot be tested for
+  real: `migrate:fresh` does not run inside a test's transaction. Tests
+  mock the Artisan call.
 - **Secret scan:** gitleaks reads any long hex string as a secret. To allow
   one, add a narrow `.gitleaks.toml` exception.
 - **Test fixtures** are excluded from the formatter (`tests/Fixtures/**`).

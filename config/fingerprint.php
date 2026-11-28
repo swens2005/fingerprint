@@ -17,6 +17,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Deploy token
+    |--------------------------------------------------------------------------
+    |
+    | The shared secret CI sends to rebuild the demo after an upload
+    | (docs/decisions/0007-publishing-the-demo.md). Empty turns that
+    | address off, which is what the real app has.
+    |
+    */
+
+    'deploy_token' => env('DEPLOY_TOKEN', ''),
+
+    /*
+    |--------------------------------------------------------------------------
     | The one account
     |--------------------------------------------------------------------------
     |
