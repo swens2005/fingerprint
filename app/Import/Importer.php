@@ -37,7 +37,25 @@ class Importer
             return new ImportResult($before, alreadyImported: true);
         }
 
-        $rows = $this->reader->read($path);
+        return $this->importRows($this->reader->read($path), $fileName, $fileHash);
+    }
+
+    /**
+     * The way in for lines that were never a file: the public demo's
+     * made-up household. $fileHash stands in for the file's hash, so the
+     * same set is not stored twice.
+     *
+     * @param  non-empty-list<BankRow>  $rows
+     *
+     * @throws UnreadableExport
+     */
+    public function importRows(array $rows, string $fileName, string $fileHash): ImportResult
+    {
+        $before = Import::query()->where('file_hash', $fileHash)->first();
+
+        if ($before !== null) {
+            return new ImportResult($before, alreadyImported: true);
+        }
 
         if (count(array_unique(array_map(fn (BankRow $row): string => $row->accountNumber, $rows))) > 1) {
             throw UnreadableExport::severalAccounts();
