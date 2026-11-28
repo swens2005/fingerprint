@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Demo\Demo;
 use App\Models\Transaction;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
@@ -43,6 +44,8 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $request->user()?->only(['id', 'name', 'email']),
             ],
+            // The public demo shows its strip and "Open the lab".
+            'demo' => Demo::on(),
             // The sidebar shows how much is left to sort.
             'unsorted' => fn (): int => $request->user() === null ? 0 : Transaction::query()->whereNull('category_id')->count(),
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',

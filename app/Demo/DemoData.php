@@ -11,13 +11,16 @@ use App\Models\BudgetLine;
 use App\Models\Category;
 use App\Models\Rule;
 use App\Models\Transaction;
+use App\Models\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Str;
 
 /**
  * Fills an empty database for the public demo: the starter categories and
  * rules, a few rules of the made-up household's own, its 18 months of bank
- * lines, some lines sorted by hand and amounts for the three budgets.
+ * lines, some lines sorted by hand, amounts for the three budgets and the
+ * account every visitor shares.
  *
  * Everything here is invented (see Household).
  */
@@ -83,6 +86,7 @@ class DemoData
 
         $this->sortByHand($until);
         $this->budgets();
+        $this->visitor();
 
         return $result;
     }
@@ -133,6 +137,18 @@ class DemoData
                 );
             }
         }
+    }
+
+    /**
+     * The account every visitor shares. Nobody can type its password:
+     * "Open the lab" signs visitors in.
+     */
+    private function visitor(): void
+    {
+        User::query()->firstOrCreate(
+            ['email' => Demo::VISITOR_EMAIL],
+            ['name' => Demo::VISITOR_NAME, 'password' => Str::random(64)],
+        );
     }
 
     private function category(string $name): Category

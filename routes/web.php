@@ -3,13 +3,20 @@
 use App\Http\Controllers\BudgetController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CompareController;
+use App\Http\Controllers\DemoController;
 use App\Http\Controllers\ImportController;
 use App\Http\Controllers\OverviewController;
 use App\Http\Controllers\RecurringController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\RuleController;
 use App\Http\Controllers\TransactionController;
+use App\Http\Middleware\OffInDemo;
 use Illuminate\Support\Facades\Route;
+
+// "Open the lab" in the public demo (404 anywhere else).
+Route::post('demo/enter', [DemoController::class, 'enter'])
+    ->middleware(['guest', 'throttle:20,1'])
+    ->name('demo.enter');
 
 // Everything is behind the login; only the login screens themselves (Fortify)
 // and /up are public.
@@ -17,7 +24,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/', OverviewController::class)->name('overview');
 
     Route::get('imports', [ImportController::class, 'index'])->name('imports.index');
-    Route::post('imports', [ImportController::class, 'store'])->name('imports.store');
+    // No visitor's file ever reaches the demo's server.
+    Route::post('imports', [ImportController::class, 'store'])->middleware(OffInDemo::class)->name('imports.store');
 
     Route::get('reports', [ReportController::class, 'index'])->name('reports.index');
 

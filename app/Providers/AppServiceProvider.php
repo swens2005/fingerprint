@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Demo\Demo;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
@@ -33,8 +34,10 @@ class AppServiceProvider extends ServiceProvider
     {
         Date::use(CarbonImmutable::class);
 
+        // The demo's reset needs migrate:fresh; everything else keeps the
+        // block (docs/decisions/0006-public-demo.md).
         DB::prohibitDestructiveCommands(
-            app()->isProduction(),
+            Demo::blocksDestructiveCommands(app()->isProduction()),
         );
 
         Password::defaults(fn (): ?Password => app()->isProduction()

@@ -1,4 +1,4 @@
-import { Form, Head } from '@inertiajs/react';
+import { Form, Head, usePage } from '@inertiajs/react';
 import InputError from '@/components/input-error';
 import PasswordInput from '@/components/password-input';
 import { Button } from '@/components/ui/button';
@@ -6,6 +6,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
+import { enter } from '@/routes/demo';
 import { store } from '@/routes/login';
 
 type Props = {
@@ -13,6 +14,33 @@ type Props = {
 };
 
 export default function Login({ status }: Props) {
+    const { demo } = usePage().props;
+
+    // The public demo has no account to log in to: one button lets
+    // a visitor in.
+    if (demo) {
+        return (
+            <>
+                <Head title="Open the lab" />
+
+                <Form {...enter.form()} className="flex flex-col gap-6">
+                    {({ processing }) => (
+                        <Button
+                            type="submit"
+                            className="w-full"
+                            autoFocus
+                            disabled={processing}
+                            data-test="demo-enter-button"
+                        >
+                            {processing && <Spinner />}
+                            Open the lab
+                        </Button>
+                    )}
+                </Form>
+            </>
+        );
+    }
+
     return (
         <>
             <Head title="Log in" />

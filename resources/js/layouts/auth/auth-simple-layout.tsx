@@ -1,4 +1,5 @@
 import { usePage } from '@inertiajs/react';
+import { DemoStrip } from '@/components/demo-strip';
 import type { AuthLayoutProps } from '@/types';
 import badge from '../../../images/badge.webp';
 import signIn from '../../../images/sign-in.webp';
@@ -12,7 +13,7 @@ export default function AuthSimpleLayout({
     title,
     description,
 }: AuthLayoutProps) {
-    const { name } = usePage().props;
+    const { name, demo } = usePage().props;
 
     return (
         <div className="relative min-h-svh bg-background">
@@ -45,14 +46,18 @@ export default function AuthSimpleLayout({
 
                     <div className="flex flex-col gap-1">
                         <h1 className="font-display text-2xl leading-tight font-extrabold">
-                            {title}
+                            {demo ? 'Step into the lab' : title}
                         </h1>
                         <p className="text-sm text-muted-foreground">
-                            {description}
+                            {demo
+                                ? 'No account needed. Have a look around.'
+                                : description}
                         </p>
                     </div>
 
                     {children}
+
+                    {demo && <DemoStrip boxed />}
                 </div>
             </main>
         </div>

@@ -145,7 +145,8 @@ return [
 
     // One user, no mail: no registration, password reset or profile
     // changes (docs/decisions/0004-owner-account-from-settings.md).
-    'features' => [
+    // The public demo's account is shared, so it has no two-factor either.
+    'features' => (bool) env('FINGERPRINT_DEMO', false) ? [] : [
         Features::twoFactorAuthentication([
             'confirm' => true,
             'confirmPassword' => true,

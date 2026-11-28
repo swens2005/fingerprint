@@ -1,4 +1,4 @@
-import { Form, Head } from '@inertiajs/react';
+import { Form, Head, usePage } from '@inertiajs/react';
 import { PageHeader } from '@/components/page-header';
 import ImportController from '@/actions/App/Http/Controllers/ImportController';
 import { FormField, focusFirstError } from '@/components/form-field';
@@ -21,6 +21,8 @@ type Props = {
 };
 
 export default function Imports({ imports }: Props) {
+    const { demo } = usePage().props;
+
     return (
         <>
             <Head title="Import" />
@@ -33,39 +35,47 @@ export default function Imports({ imports }: Props) {
                     </p>
                 </PageHeader>
 
-                <Form
-                    {...ImportController.store.form()}
-                    resetOnSuccess
-                    onError={focusFirstError}
-                    className="flex max-w-xl flex-col gap-4"
-                >
-                    {({ processing, errors }) => (
-                        <>
-                            <FormField
-                                name="file"
-                                label="Bank export"
-                                hint="The XLS download from ABN AMRO, up to 10 MB. The file itself is not kept."
-                                error={errors.file}
-                            >
-                                {(field) => (
-                                    <input
-                                        {...field}
-                                        type="file"
-                                        accept=".xls,application/vnd.ms-excel"
-                                        className="block w-full rounded-md border border-input bg-card p-2 text-sm file:mr-3 file:rounded file:border-0 file:bg-secondary file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-secondary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-invalid:border-destructive"
-                                    />
-                                )}
-                            </FormField>
+                {demo ? (
+                    <p className="max-w-prose rounded-md border bg-card p-4">
+                        Uploading is off in the demo, so nobody's real bank
+                        export ends up here. The made-up household below was put
+                        in the same way a file is.
+                    </p>
+                ) : (
+                    <Form
+                        {...ImportController.store.form()}
+                        resetOnSuccess
+                        onError={focusFirstError}
+                        className="flex max-w-xl flex-col gap-4"
+                    >
+                        {({ processing, errors }) => (
+                            <>
+                                <FormField
+                                    name="file"
+                                    label="Bank export"
+                                    hint="The XLS download from ABN AMRO, up to 10 MB. The file itself is not kept."
+                                    error={errors.file}
+                                >
+                                    {(field) => (
+                                        <input
+                                            {...field}
+                                            type="file"
+                                            accept=".xls,application/vnd.ms-excel"
+                                            className="block w-full rounded-md border border-input bg-card p-2 text-sm file:mr-3 file:rounded file:border-0 file:bg-secondary file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-secondary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-invalid:border-destructive"
+                                        />
+                                    )}
+                                </FormField>
 
-                            <div>
-                                <Button type="submit" disabled={processing}>
-                                    {processing && <Spinner />}
-                                    Import
-                                </Button>
-                            </div>
-                        </>
-                    )}
-                </Form>
+                                <div>
+                                    <Button type="submit" disabled={processing}>
+                                        {processing && <Spinner />}
+                                        Import
+                                    </Button>
+                                </div>
+                            </>
+                        )}
+                    </Form>
+                )}
 
                 <section
                     aria-labelledby="imports-heading"
