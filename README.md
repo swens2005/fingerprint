@@ -4,6 +4,9 @@ A personal finance manager. Fingerprint imports a bank export, sorts every
 transaction into a category and compares each month with a budget. The name
 is the pattern your spending leaves behind.
 
+**[Try the demo](https://codelaunch.nl/fingerprint)**: a made-up household,
+no account needed. It starts fresh every night.
+
 Work in progress. Built in the open, one user story at a time.
 
 - User stories: [`docs/stories/`](docs/stories/)
@@ -48,4 +51,4 @@ http://127.0.0.1:8003.
 
 Laravel 13, PHP 8.5, Inertia 3, React 19 with TypeScript, Tailwind 4, Vite+,
 Pest, Larastan and Pint. SQLite for the real app; tests also run against
-MariaDB in CI, which the demo will use.
+MariaDB in CI, which the demo runs on.

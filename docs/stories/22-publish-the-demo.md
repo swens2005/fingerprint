@@ -1,6 +1,6 @@
 # 22. Publish the demo
 
-Phase 5. Status: building.
+Phase 5. Status: done.
 
 As a visitor, I want to open the demo at a public address, so that I can
 try Fingerprint without installing anything. As the owner, I want a push
@@ -37,9 +37,9 @@ to publish it by itself, so that the demo always shows the current app.
       (`public/og.jpg`, 1200 x 630).
 - [x] The owner has made the database, run the script and added the
       scheduler line on the host.
-- [ ] The demo is live: checked in a browser at 1280 and 320 px, with no
+- [x] The demo is live: checked in a browser at 1280 and 320 px, with no
       console error and no blocked script or style.
-- [ ] The README links to the demo.
+- [x] The README links to the demo.
 
 ## Notes
 
@@ -47,8 +47,14 @@ Visitors share one account. Text one visitor types (a category name, a
 rule) is seen by the next until the reset at 03:00. The owner accepted
 that before publishing; see ADR 0006.
 
-The first upload sends the whole app, `vendor/` included, and can take
-a couple of hours. Later uploads send only what changed.
+The first upload sent the whole app, `vendor/` included, and took about
+half an hour. Its first try stopped on a timeout from the host and
+passed when the job ran again. Later uploads send only what changed.
+
+Checked live after the first deploy: the sign-in page, then all nine
+pages through the menu at 1280 and 320 px. No console message, no
+blocked script or style, no broken picture or font, nothing wider than
+the screen and no link outside `/fingerprint`.
 
 Checked before the first deploy in a throwaway copy laid out like the
 host (production mode, an empty database, served under `/fingerprint`):
