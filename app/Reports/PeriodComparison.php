@@ -19,8 +19,11 @@ use App\Categorize\Group;
  */
 class PeriodComparison
 {
-    /** The key of money that has no category yet. */
+    /** The key of money that went out and has no category yet. */
     private const int UNSORTED = 0;
+
+    /** The key of money that came in and has no category yet. */
+    private const int UNSORTED_IN = -1;
 
     public function __construct(private readonly MonthlyReport $report) {}
 
@@ -49,7 +52,7 @@ class PeriodComparison
             $is = $sign * ($now[$key]['average'] ?? 0);
 
             $line = [
-                'id' => $key === self::UNSORTED ? null : $key,
+                'id' => $key > 0 ? $key : null,
                 // The name it has now, also for a category that is gone.
                 'name' => $category['name'],
                 'group' => $category['label'],
@@ -83,7 +86,7 @@ class PeriodComparison
      * The monthly average of every category that has transactions in the
      * period, by category id.
      *
-     * @param  array{sections: list<array{group: string, label: string, rows: list<array{id: int|null, name: string, oneOff: bool, average: int}>}>, unsorted: array{average: int}|null}  $report
+     * @param  array{sections: list<array{group: string, label: string, rows: list<array{id: int|null, name: string, oneOff: bool, average: int}>}>, unsortedIn: array{average: int}|null, unsortedOut: array{average: int}|null}  $report
      * @return array<int, array{name: string, group: string, label: string, oneOff: bool, average: int}>
      */
     private static function averages(array $report): array
@@ -104,13 +107,25 @@ class PeriodComparison
             }
         }
 
-        if ($report['unsorted'] !== null) {
+        // Money without a category: what went out is in the spending
+        // list, what came in is in the income list.
+        if ($report['unsortedOut'] !== null) {
             $averages[self::UNSORTED] = [
                 'name' => 'Unsorted',
                 'group' => '',
                 'label' => 'Not in a category yet',
                 'oneOff' => false,
-                'average' => $report['unsorted']['average'],
+                'average' => $report['unsortedOut']['average'],
+            ];
+        }
+
+        if ($report['unsortedIn'] !== null) {
+            $averages[self::UNSORTED_IN] = [
+                'name' => 'Unsorted',
+                'group' => Group::Income->value,
+                'label' => 'Not in a category yet',
+                'oneOff' => false,
+                'average' => $report['unsortedIn']['average'],
             ];
         }
 

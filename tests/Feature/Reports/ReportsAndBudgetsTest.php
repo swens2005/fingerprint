@@ -76,6 +76,22 @@ test('income, spending and what is left leave transfers out and count unsorted m
         ->toBe(['Income', 'Transfers between own accounts', 'Bills', 'Food', 'Extras']);
 });
 
+test('unsorted money that came in counts as income, not as less spending', function () {
+    Transaction::factory()->for($this->import)->create([
+        'booked_on' => '2026-03-15', 'amount_cents' => 7_000, 'category_id' => null,
+    ]);
+
+    $report = app(MonthlyReport::class)->build(period());
+
+    // The row is net, as every category row is.
+    expect($report['unsorted']['cells'])->toBe([0, 0, 5_766])
+        ->and($report['unsortedIn']['cells'])->toBe([0, 0, 7_000])
+        ->and($report['unsortedOut']['cells'])->toBe([0, 0, -1_234])
+        ->and($report['income']['cells'])->toBe([250_000, 250_000, 257_000])
+        ->and($report['spending']['cells'])->toBe([-135_050, -255_000, -96_234])
+        ->and($report['net']['total'])->toBe(270_716);
+});
+
 test('one-off categories can be left out, and the report says how much that was', function () {
     $report = app(MonthlyReport::class)->build(period(), withOneOff: false);
 

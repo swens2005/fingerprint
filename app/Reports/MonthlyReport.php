@@ -14,12 +14,13 @@ use Illuminate\Support\Facades\DB;
  * purchase, so every category is net.
  *
  * Transfers between own accounts are shown but never counted as income or
- * spending. One-off categories can be left out; the report then says how
+ * spending. Money without a category is counted by its direction: in as
+ * income, out as spending. One-off categories can be left out; the report then says how
  * much that was.
  *
  * @phpstan-type Row array{id: int|null, name: string, oneOff: bool, cells: list<int>, total: int, average: int}
  * @phpstan-type Section array{group: string, label: string, rows: list<Row>, totals: Row}
- * @phpstan-type Report array{months: list<string>, sections: list<Section>, unsorted: Row|null, income: Row, spending: Row, net: Row, leftOut: int}
+ * @phpstan-type Report array{months: list<string>, sections: list<Section>, unsorted: Row|null, unsortedIn: Row|null, unsortedOut: Row|null, income: Row, spending: Row, net: Row, leftOut: int}
  */
 class MonthlyReport
 {
@@ -35,6 +36,11 @@ class MonthlyReport
         // Summed in PHP: month functions differ between SQLite and MariaDB.
         $sums = [];
 
+        // Unsorted money is also summed by direction, under keys no
+        // category has: what came in and what went out.
+        $in = -1;
+        $out = -2;
+
         $query = DB::table('transactions')->select(['category_id', 'booked_on', 'amount_cents']);
         Transaction::bookedBetween($query, $period->startDate(), $period->endDate());
         $lines = $query->cursor();
@@ -46,6 +52,12 @@ class MonthlyReport
             if ($month !== null) {
                 $sums[$key] ??= $empty;
                 $sums[$key][$month] += (int) $line->amount_cents;
+
+                if ($key === 0) {
+                    $direction = (int) $line->amount_cents > 0 ? $in : $out;
+                    $sums[$direction] ??= $empty;
+                    $sums[$direction][$month] += (int) $line->amount_cents;
+                }
             }
         }
 
@@ -97,14 +109,19 @@ class MonthlyReport
             }
         }
 
-        // Unsorted money is real money: it counts as spending until placed.
+        // Unsorted money is real money, counted until it is placed: what
+        // went out as spending, what came in as income. The row shows the
+        // two together, as every category row does.
         $unsorted = isset($sums[0]) ? $this->row(null, 'Unsorted', false, $sums[0]) : null;
-        $spending = self::add($spending, $sums[0] ?? $empty);
+        $income = self::add($income, $sums[$in] ?? $empty);
+        $spending = self::add($spending, $sums[$out] ?? $empty);
 
         return [
             'months' => $months,
             'sections' => $sections,
             'unsorted' => $unsorted,
+            'unsortedIn' => isset($sums[$in]) ? $this->row(null, 'Unsorted', false, $sums[$in]) : null,
+            'unsortedOut' => isset($sums[$out]) ? $this->row(null, 'Unsorted', false, $sums[$out]) : null,
             'income' => $this->row(null, 'Income', false, $income),
             'spending' => $this->row(null, 'Spending', false, $spending),
             'net' => $this->row(null, 'Left over', false, self::add($income, $spending)),

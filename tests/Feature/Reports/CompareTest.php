@@ -89,6 +89,21 @@ test('income is apart, transfers are in neither list, and the totals match the r
         ->and($data['incomeTotals'])->toBe(['first' => 250_000, 'second' => 250_000, 'difference' => 0]);
 });
 
+test('unsorted money that came in is in the income list, not in spending', function () {
+    Transaction::factory()->for(Import::query()->firstOrFail())->create([
+        'booked_on' => '2026-03-20', 'amount_cents' => 8_000, 'category_id' => null,
+    ]);
+
+    $data = compare();
+    $income = collect($data['income'])->keyBy('name');
+    $spending = collect($data['spending'])->keyBy('name');
+
+    expect($income['Unsorted'])->toMatchArray(['id' => null, 'first' => 0, 'second' => 4_000, 'difference' => 4_000, 'status' => 'new'])
+        ->and($spending['Unsorted'])->toMatchArray(['id' => null, 'first' => 500, 'second' => 0, 'status' => 'gone'])
+        ->and($data['incomeTotals'])->toBe(['first' => 250_000, 'second' => 254_000, 'difference' => 4_000])
+        ->and($data['spendingTotals'])->toBe(['first' => 140_500, 'second' => 190_650, 'difference' => 50_150]);
+});
+
 test('one-off categories can be left out', function () {
     $data = compare(withOneOff: false);
 
