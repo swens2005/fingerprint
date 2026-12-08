@@ -21,5 +21,6 @@ lands here instead of in the build.
   skipped payment.
 - A backup button that writes a dated copy of the database to a folder the
   owner picks.
-- Error pages (404, 500) in the lab look; they are still the framework
-  default on white.
+- An error during a visit inside the app: Inertia shows the error page
+  in a panel over the page. Show it as a full page instead (story 25
+  covers errors on a fresh page load).
