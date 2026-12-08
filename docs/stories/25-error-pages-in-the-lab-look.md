@@ -20,7 +20,8 @@ back, so I am not left on a bare white page.
       contrast of the rest of the app; no sideways scroll at 320 px.
 - [x] Tests: a missing page signed in and signed out, a server error,
       and every page's markup.
-- [ ] Checked on the demo after the deploy.
+- [x] Checked on the demo after the deploy: the page is styled, fits
+      320 px, and its link goes back into the app.
 
 ## Not in this story
 
