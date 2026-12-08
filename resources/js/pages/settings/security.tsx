@@ -10,8 +10,7 @@ export default function Security(props: ManageTwoFactorProps) {
         <>
             <Head title="Security settings" />
 
-            <h1 className="sr-only">Security settings</h1>
-
+            {/* The page's heading is in the settings layout. */}
             <ManageTwoFactor
                 canManageTwoFactor={props.canManageTwoFactor}
                 requiresConfirmation={props.requiresConfirmation}
